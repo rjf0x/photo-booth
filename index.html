@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1f5">
+  <title>Cute Photo Booth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- 1. Pick a layout -->
+    <section id="setup">
+      <h1>Cute Photo Booth</h1>
+      <p class="sub">Pick a layout, strike a pose!</p>
+      <fieldset class="layouts">
+        <legend class="sr-only">Photo layout</legend>
+        <label>
+          <input type="radio" name="layout" value="strip4" checked>
+          <span class="card"><span class="mini strip"><i></i><i></i><i></i><i></i></span>4-cut strip</span>
+        </label>
+        <label>
+          <input type="radio" name="layout" value="strip3">
+          <span class="card"><span class="mini strip"><i></i><i></i><i></i></span>3-cut strip</span>
+        </label>
+        <label>
+          <input type="radio" name="layout" value="grid">
+          <span class="card"><span class="mini grid"><i></i><i></i><i></i><i></i></span>2×2 grid</span>
+        </label>
+        <label>
+          <input type="radio" name="layout" value="single">
+          <span class="card"><span class="mini single"><i></i></span>Single shot</span>
+        </label>
+      </fieldset>
+      <button type="button" class="btn primary" id="start">Open camera</button>
+      <p class="note">Your photos stay on your device. Nothing is uploaded.</p>
+    </section>
+
+    <!-- 2. Camera -->
+    <section id="booth" hidden>
+      <div class="stage" id="stage">
+        <video id="video" autoplay playsinline muted></video>
+        <div id="countdown" class="countdown" aria-live="assertive"></div>
+        <div id="flash" class="flash"></div>
+      </div>
+      <div id="error" class="error" role="alert" hidden>
+        <p id="errorText"></p>
+        <button type="button" class="btn" id="retry">Try again</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div id="thumbs" class="thumbs" aria-hidden="true"></div>
+
+      <fieldset class="chips filters"><legend>Filter</legend></fieldset>
+      <fieldset class="chips" id="timers">
+        <legend>Timer</legend>
+        <label><input type="radio" name="timer" value="3" checked><span>3s</span></label>
+        <label><input type="radio" name="timer" value="5"><span>5s</span></label>
+        <label><input type="radio" name="timer" value="10"><span>10s</span></label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="shoot" disabled>Take photos</button>
+        <button type="button" class="btn" id="flip" hidden>Switch camera</button>
+        <button type="button" class="btn" id="back">Back</button>
+      </div>
+    </section>
+
+    <!-- 3. Result -->
+    <section id="result" hidden>
+      <h2>Ta-da!</h2>
+      <img id="output" alt="Your finished photo booth print">
+      <fieldset class="chips filters"><legend>Filter</legend></fieldset>
+      <div class="actions">
+        <a class="btn primary" id="download">Download PNG</a>
+        <button type="button" class="btn" id="print">Print</button>
+        <button type="button" class="btn" id="share" hidden>Share</button>
+        <button type="button" class="btn" id="retake">Retake</button>
+        <button type="button" class="btn" id="home">Change layout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
