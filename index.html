@@ -15,6 +15,10 @@
 </head>
 <body>
   <main>
+    <div class="topbar">
+      <button type="button" class="btn help" id="help" aria-haspopup="dialog"><span aria-hidden="true">?</span>How it works</button>
+    </div>
+
     <!-- 1. Pick a layout -->
     <section id="setup">
       <h1 class="brand"><img src="brand/mark.svg" alt="" width="52" height="52">posey booth</h1>
@@ -87,6 +91,20 @@
       </div>
     </section>
   </main>
+
+  <dialog id="tutorial" class="tutorial" aria-labelledby="tutorialTitle">
+    <h2 id="tutorialTitle">How it works</h2>
+    <ol>
+      <li><strong>Choose your style.</strong> Pick a design and a layout. The layout sets how many photos you take.</li>
+      <li><strong>Open the camera.</strong> Tap <em>Open camera</em>, then allow camera access when your browser asks.</li>
+      <li><strong>Strike a pose.</strong> Pick a filter and a timer, then tap <em>Take photos</em>. Change poses between shots. <em>Stop</em> cancels.</li>
+      <li><strong>Keep it.</strong> Download or print your photos. You can still change the design or filter without retaking.</li>
+    </ol>
+    <p class="note">Your photos stay on your device. Nothing is uploaded.</p>
+    <form method="dialog" class="actions">
+      <button class="btn primary">Got it</button>
+    </form>
+  </dialog>
 
   <script src="themes.js"></script>
   <script src="app.js"></script>

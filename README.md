@@ -2,7 +2,8 @@
 
 Little booth, big poses. Posey Booth is a web photo booth with 4 designs (Cute, Film, Magazine, Neon), 4 layouts (4-cut strip, 3-cut strip, 2x2 grid, single), 5 filters,
 a countdown, PNG download, printing and sharing. Plain HTML, CSS and JavaScript with no build step.
-Photos are processed in the browser and never uploaded.
+Photos are processed in the browser and never uploaded. A short "How it works" guide
+opens on the first visit and from the button at the top right.
 
 ## Brand
 

@@ -183,6 +183,25 @@ input:checked + .card { border-color: var(--primary); background: var(--selected
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
 
+/* Tutorial */
+.topbar { display: flex; justify-content: flex-end; margin: -12px 0 16px; }
+.help { min-height: 44px; gap: 8px; padding: 6px 16px 6px 8px; font-size: .95rem; }
+.help span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--pill); background: var(--primary); color: var(--on-primary); }
+.tutorial {
+  width: min(440px, calc(100% - 32px));
+  padding: 24px 20px;
+  background: var(--card);
+  color: var(--text);
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+}
+.tutorial::backdrop { background: rgb(0 0 0 / .6); }
+.tutorial h2 { text-align: center; }
+.tutorial ol { margin: 12px 0; padding-left: 24px; }
+.tutorial li { margin-bottom: 12px; }
+.tutorial li::marker { font-family: var(--head); color: var(--primary); }
+.tutorial .note { text-align: center; }
+
 /* Camera. --ratio is set from JS to match the chosen layout */
 .stage {
   --ratio: 1.3333;
@@ -253,6 +272,6 @@ input:checked + .card { border-color: var(--primary); background: var(--selected
   @page { margin: 8mm; }
   body { background: none; min-height: 0; }
   main { max-width: none; padding: 0; }
-  #setup, #booth, #result > :not(#output) { display: none !important; }
+  .topbar, #setup, #booth, #result > :not(#output) { display: none !important; }
   #output { max-height: 95vh; margin: 0 auto; box-shadow: none; break-inside: avoid; print-color-adjust: exact; }
 }

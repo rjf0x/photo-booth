@@ -199,6 +199,7 @@ function setShooting(on) {
   shooting = on;
   $('shoot').disabled = on || !stream;
   $('flip').disabled = on;
+  $('help').disabled = on;
   $('timers').disabled = on;
   document.querySelector('#booth .filters').disabled = on;
   $('back').textContent = on ? 'Stop' : 'Back';
@@ -322,6 +323,7 @@ function goHome() {
 }
 
 $('start').addEventListener('click', openBooth);
+$('help').addEventListener('click', () => $('tutorial').showModal());
 $('retry').addEventListener('click', startCamera);
 $('retake').addEventListener('click', openBooth);
 $('home').addEventListener('click', goHome);
@@ -346,3 +348,11 @@ buildChips('themes', THEMES, themeKey, setTheme);
 let savedTheme = null;
 try { savedTheme = localStorage.getItem('booth-theme'); } catch { /* storage blocked */ }
 setTheme(savedTheme);
+
+// Show the tutorial on a first visit
+try {
+  if (!localStorage.getItem('booth-tutorial-seen')) {
+    localStorage.setItem('booth-tutorial-seen', '1');
+    $('tutorial').showModal();
+  }
+} catch { /* storage blocked: the "How it works" button still opens it */ }
