@@ -1,6 +1,6 @@
-# Cute Photo Booth
+# Photo Booth
 
-A web photo booth with 4 layouts (4-cut strip, 3-cut strip, 2x2 grid, single), 5 filters,
+A web photo booth with 4 designs (Cute, Film, Magazine, Neon), 4 layouts (4-cut strip, 3-cut strip, 2x2 grid, single), 5 filters,
 a countdown, PNG download, printing and sharing. Plain HTML, CSS and JavaScript with no build step.
 Photos are processed in the browser and never uploaded.
 
@@ -20,6 +20,9 @@ static host with HTTPS, such as GitHub Pages, Netlify or Cloudflare Pages.
 ## Customise
 
 At the top of `app.js`: `BOOTH_TITLE` (text on each print), `FRAME_COLOR`, `INK`,
-and the `LAYOUTS` and `FILTERS` tables.
+and the `LAYOUTS` and `FILTERS` tables. `FRAME_COLOR` and `INK` apply to the Cute design.
+
+Each design is an entry in `THEMES` in `themes.js` (how its print is drawn) plus a
+`:root[data-theme="..."]` block in `style.css` (how the page looks).
 
 Fonts load from Google Fonts. Without internet the booth still works with a system font.

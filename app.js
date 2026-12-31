@@ -13,6 +13,7 @@ const LAYOUTS = {
   single: { cols: 1, rows: 1, w: 1000, h: 1250, pad: 50, gap: 0, footer: 190 },
 };
 
+// The designs and their print drawings are in themes.js.
 // Each step maps to a CSS filter function, used for both preview and saved photo.
 const FILTERS = {
   original: { label: 'Original', steps: [] },
@@ -28,6 +29,7 @@ const screens = ['setup', 'booth', 'result'];
 
 let layoutKey = 'strip4';
 let filterKey = 'original';
+let themeKey = 'cute';
 let shots = [];          // unfiltered captures, so the filter can change afterwards
 let stream = null;
 let facing = 'user';
@@ -98,13 +100,14 @@ function setFilter(key) {
   if (!$('result').hidden) render();
 }
 
-function buildFilterChips() {
-  document.querySelectorAll('.filters').forEach((group, n) => {
-    for (const [key, { label }] of Object.entries(FILTERS)) {
+// Fills every fieldset matching `.${name}` with one radio chip per option
+function buildChips(name, options, current, onPick) {
+  document.querySelectorAll(`.${name}`).forEach((group, n) => {
+    for (const [key, { label }] of Object.entries(options)) {
       const el = document.createElement('label');
-      el.innerHTML = `<input type="radio" name="filter${n}" value="${key}"><span>${label}</span>`;
-      el.firstChild.checked = key === filterKey;
-      el.firstChild.addEventListener('change', () => setFilter(key));
+      el.innerHTML = `<input type="radio" name="${name}${n}" value="${key}"><span>${label}</span>`;
+      el.firstChild.checked = key === current;
+      el.firstChild.addEventListener('change', () => onPick(key));
       group.append(el);
     }
   });
@@ -241,88 +244,30 @@ function cancelShooting(message) {
   $('status').textContent = message;
 }
 
+// ---------- Designs ----------
+function setTheme(key) {
+  themeKey = THEMES[key] ? key : 'cute';
+  document.documentElement.dataset.theme = themeKey;
+  document.querySelector('meta[name="theme-color"]').content = THEMES[themeKey].color;
+  document.querySelectorAll(`.themes input[value="${themeKey}"]`).forEach((i) => { i.checked = true; });
+  try { localStorage.setItem('booth-theme', themeKey); } catch { /* storage blocked: just don't remember */ }
+  if (!$('result').hidden) render();
+}
+
 // ---------- Drawing the print ----------
-function sticker(ctx, x, y, size, color, path) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.scale(size / 100, size / 100);
-  ctx.lineJoin = 'round';
-  ctx.lineWidth = 16;
-  ctx.strokeStyle = '#fff';
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  path(ctx);
-  ctx.stroke();
-  ctx.fill();
-  ctx.restore();
-}
-
-// Shapes are drawn inside a 100 x 100 box centred on 0,0.
-const heart = (c) => {
-  c.moveTo(0, 42);
-  c.bezierCurveTo(-75, -5, -35, -62, 0, -22);
-  c.bezierCurveTo(35, -62, 75, -5, 0, 42);
-};
-const sparkle = (c) => {
-  c.moveTo(0, -50);
-  c.quadraticCurveTo(8, -8, 50, 0);
-  c.quadraticCurveTo(8, 8, 0, 50);
-  c.quadraticCurveTo(-8, 8, -50, 0);
-  c.quadraticCurveTo(-8, -8, 0, -50);
-};
-function flower(ctx, x, y, size) {
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2;
-    sticker(ctx, x + Math.cos(a) * size * 0.28, y + Math.sin(a) * size * 0.28, size, '#c4b5fd',
-      (c) => c.arc(0, 0, 22, 0, Math.PI * 2));
-  }
-  sticker(ctx, x, y, size, '#fde68a', (c) => c.arc(0, 0, 20, 0, Math.PI * 2));
-}
-
-function drawFrame(canvas, layout, photos) {
+function drawPrint(canvas, layout, photos) {
   const { cols, rows, w, h, pad, gap, footer } = layout;
-  const ctx = canvas.getContext('2d');
+  const theme = THEMES[themeKey];
   const W = (canvas.width = pad * 2 + cols * w + (cols - 1) * gap);
   const H = (canvas.height = pad + rows * h + (rows - 1) * gap + footer);
-
-  ctx.fillStyle = FRAME_COLOR;
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(255,255,255,.6)';
-  for (let y = 12; y < H; y += 36) {
-    for (let x = 12; x < W; x += 36) {
-      ctx.beginPath();
-      ctx.arc(x, y, 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  photos.forEach((photo, i) => {
-    const x = pad + (i % cols) * (w + gap);
-    const y = pad + Math.floor(i / cols) * (h + gap);
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(x - 6, y - 6, w + 12, h + 12);
-    ctx.drawImage(photo, x, y, w, h);
-  });
-
-  // Doodles sit on corners and edges so they stay clear of faces
-  const s = Math.min(W * 0.1, pad * 2); // keep corner stickers inside the margin
-  const middle = H - footer / 2;
-  sticker(ctx, pad + 8, pad + 8, s, '#fb7185', heart);
-  sticker(ctx, W - pad - 4, pad + h * 0.92, s * 0.8, '#fbbf24', sparkle);
-  if (rows > 2) sticker(ctx, pad, pad + 2 * (h + gap) - gap / 2, s * 0.9, '#7dd3fc', sparkle);
-  if (rows > 3) sticker(ctx, W - pad, pad + 3 * (h + gap) - gap / 2, s * 0.8, '#fb7185', heart);
-  flower(ctx, pad + s * 0.6, middle, s);
-  sticker(ctx, W - pad - s * 0.6, middle, s, '#f472b6', heart);
-
-  const now = new Date();
-  const two = (n) => String(n).padStart(2, '0');
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = INK;
-  ctx.font = `600 ${W * 0.065}px Fredoka, Nunito, sans-serif`;
-  ctx.fillText(BOOTH_TITLE, W / 2, middle - footer * 0.13, W * 0.62);
-  ctx.font = `500 ${W * 0.037}px Fredoka, Nunito, sans-serif`;
-  ctx.fillText(`${now.getFullYear()}.${two(now.getMonth() + 1)}.${two(now.getDate())}`, W / 2, middle + footer * 0.23);
+  const top = theme.titleOnTop ? footer : pad;
+  const slots = photos.map((_, i) => ({
+    x: pad + (i % cols) * (w + gap),
+    y: top + Math.floor(i / cols) * (h + gap),
+    w,
+    h,
+  }));
+  theme.draw(canvas.getContext('2d'), { W, H, layout, slots, photos, date: new Date() });
 }
 
 async function render() {
@@ -334,13 +279,13 @@ async function render() {
 
   // Wait for the web font, but never block the photo if it is unavailable
   await Promise.race([
-    Promise.all([document.fonts.load('600 40px Fredoka'), document.fonts.load('500 40px Fredoka')]),
+    Promise.all(THEMES[themeKey].fonts.map((font) => document.fonts.load(font))),
     wait(1500),
   ]).catch(() => {});
   if (request !== renderRequest || !shots.length) return;
 
   const canvas = document.createElement('canvas');
-  drawFrame(canvas, LAYOUTS[layoutKey], shots.map((shot) => filtered(shot, filterKey)));
+  drawPrint(canvas, LAYOUTS[layoutKey], shots.map((shot) => filtered(shot, filterKey)));
   const blob = await new Promise((done) => canvas.toBlob(done, 'image/png'));
   if (request !== renderRequest || !blob) return;
 
@@ -396,4 +341,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && shooting) cancelShooting('Paused. Tap "Take photos" to start again.');
 });
 
-buildFilterChips();
+buildChips('filters', FILTERS, filterKey, setFilter);
+buildChips('themes', THEMES, themeKey, setTheme);
+let savedTheme = null;
+try { savedTheme = localStorage.getItem('booth-theme'); } catch { /* storage blocked */ }
+setTheme(savedTheme);
