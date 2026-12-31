@@ -114,7 +114,8 @@ main {
 
 h1, h2 { font-family: var(--head); color: var(--primary); margin: 0 0 4px; line-height: 1.2; }
 h1 { font-size: 2.25rem; }
-:root[data-theme="magazine"] h1 { font-size: 3rem; text-transform: uppercase; border-bottom: 4px solid #c8102e; }
+.brand { display: flex; align-items: center; justify-content: center; gap: 10px; }
+:root[data-theme="magazine"] h1 { font-size: clamp(1.6rem, 8vw, 3rem);text-transform: uppercase; border-bottom: 4px solid #c8102e; }
 :root[data-theme="neon"] h1,
 :root[data-theme="neon"] h2 { text-shadow: 0 0 16px rgb(255 79 216 / .8); }
 .sub { margin: 0 0 24px; }

@@ -1,8 +1,14 @@
-# Photo Booth
+# <img src="brand/logo.svg" alt="Posey Booth" height="56">
 
-A web photo booth with 4 designs (Cute, Film, Magazine, Neon), 4 layouts (4-cut strip, 3-cut strip, 2x2 grid, single), 5 filters,
+Little booth, big poses. Posey Booth is a web photo booth with 4 designs (Cute, Film, Magazine, Neon), 4 layouts (4-cut strip, 3-cut strip, 2x2 grid, single), 5 filters,
 a countdown, PNG download, printing and sharing. Plain HTML, CSS and JavaScript with no build step.
 Photos are processed in the browser and never uploaded.
+
+## Brand
+
+Logo files and the app icon are in `brand/`. The brand sheet (name, logo rules, colours,
+type and voice) is `brand/index.html`: with the server below running, open
+http://localhost:8000/brand/.
 
 ## Run on this computer
 

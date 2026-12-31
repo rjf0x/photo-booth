@@ -42,13 +42,28 @@ const sparkle = (c) => {
   c.quadraticCurveTo(-8, 8, -50, 0);
   c.quadraticCurveTo(-8, -8, 0, -50);
 };
-function flower(ctx, x, y, size) {
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2;
-    sticker(ctx, x + Math.cos(a) * size * 0.28, y + Math.sin(a) * size * 0.28, size, '#c4b5fd',
-      (c) => c.arc(0, 0, 22, 0, Math.PI * 2));
-  }
-  sticker(ctx, x, y, size, '#fde68a', (c) => c.arc(0, 0, 20, 0, Math.PI * 2));
+// The Posey Booth mark: same shapes as brand/mark.svg, with a white sticker edge
+function brandMark(ctx, x, y, size) {
+  const disc = (cx, cy, r, color) => {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  };
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(size / 100, size / 100);
+  ctx.translate(-50, -52.5);
+  const petals = [0, 1, 2, 3, 4].map((i) => {
+    const a = ((i * 72 - 90) * Math.PI) / 180;
+    return [50 + 26 * Math.cos(a), 52.5 + 26 * Math.sin(a)];
+  });
+  petals.forEach(([px, py]) => disc(px, py, 28, '#fff'));
+  petals.forEach(([px, py]) => disc(px, py, 22, '#be185d'));
+  disc(50, 52.5, 19, '#fff');
+  disc(50, 52.5, 13, '#4a2138');
+  disc(54.5, 48, 4.5, '#fde68a');
+  ctx.restore();
 }
 
 function drawCute(ctx, { W, H, layout, slots, photos, date }) {
@@ -78,7 +93,7 @@ function drawCute(ctx, { W, H, layout, slots, photos, date }) {
   sticker(ctx, W - pad - 4, pad + h * 0.92, s * 0.8, '#fbbf24', sparkle);
   if (rows > 2) sticker(ctx, pad, pad + 2 * (h + gap) - gap / 2, s * 0.9, '#7dd3fc', sparkle);
   if (rows > 3) sticker(ctx, W - pad, pad + 3 * (h + gap) - gap / 2, s * 0.8, '#fb7185', heart);
-  flower(ctx, pad + s * 0.6, middle, s);
+  brandMark(ctx, pad + s * 0.6, middle, s);
   sticker(ctx, W - pad - s * 0.6, middle, s, '#f472b6', heart);
 
   const day = `${date.getFullYear()}.${two(date.getMonth() + 1)}.${two(date.getDate())}`;

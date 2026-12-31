@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posey Booth brand sheet</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff1f5; color: #4a2138; font: 16px/1.6 "Nunito", system-ui, sans-serif; }
+    main { max-width: 800px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1, h2 { font-family: "Fredoka", system-ui, sans-serif; font-weight: 600; line-height: 1.2; }
+    h2 { margin: 40px 0 12px; color: #be185d; }
+    img { max-width: 100%; }
+    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .tile { display: grid; place-items: center; gap: 8px; margin: 0; padding: 24px 16px; border-radius: 16px; background: #fff; }
+    .tile.dark { background: #4a2138; color: #fff1f5; }
+    figcaption { font-size: .875rem; text-align: center; }
+    .swatch { padding: 48px 12px 12px; border-radius: 16px; border: 1px solid #f9c6d9; font-weight: 700; }
+    .swatch small { display: block; font-weight: 400; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; vertical-align: top; padding: 8px; border-bottom: 1px solid #f9c6d9; }
+    .display { font: 600 2.5rem/1.2 "Fredoka", system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+<main>
+  <h1><img src="logo.svg" alt="Posey Booth" width="412" height="80"></h1>
+  <p class="display">Little booth, big poses.</p>
+  <p>Posey Booth is a friendly photo booth that lives in your browser. The name joins <em>pose</em> with <em>posy</em>,
+    a small bunch of flowers, and the mark is a flower with a camera lens at its centre.
+    The promise: quick, cheerful, and your photos stay on your device.</p>
+
+  <h2>Logo</h2>
+  <div class="row">
+    <figure class="tile"><img src="logo.svg" alt="" width="260"><figcaption>Primary, on light backgrounds</figcaption></figure>
+    <figure class="tile dark"><img src="logo-reversed.svg" alt="" width="260"><figcaption>Reversed, on dark backgrounds</figcaption></figure>
+    <figure class="tile"><img src="mark.svg" alt="" width="96"><figcaption>Mark, where the name is already shown</figcaption></figure>
+    <figure class="tile"><img src="mark-plum.svg" alt="" width="96"><figcaption>One colour, for stamps and plain printing</figcaption></figure>
+    <figure class="tile"><img src="icon.svg" alt="" width="96"><figcaption>App icon and favicon</figcaption></figure>
+  </div>
+  <ul>
+    <li>Leave clear space around the logo of at least a quarter of the mark's height.</li>
+    <li>Smallest size: mark 16px, full logo 120px wide.</li>
+    <li>Don't stretch, rotate, outline or recolour it. Don't place it over a face in a photo.</li>
+  </ul>
+
+  <h2>Colour</h2>
+  <div class="row">
+    <div class="swatch" style="background:#be185d;color:#fff">Berry #BE185D<small>Mark, buttons, headings. White text: 6.0:1</small></div>
+    <div class="swatch" style="background:#4a2138;color:#fff">Plum #4A2138<small>Text and wordmark. On Blush: 12.2:1</small></div>
+    <div class="swatch" style="background:#fff1f5">Blush #FFF1F5<small>Page background</small></div>
+    <div class="swatch" style="background:#f9c6d9">Petal #F9C6D9<small>Borders and soft fills. Plum text: 9.0:1</small></div>
+    <div class="swatch" style="background:#fde68a">Butter #FDE68A<small>Glint and small highlights. Plum text: 10.8:1</small></div>
+  </div>
+  <p>Don't use Berry for small text on Petal (4.1:1).</p>
+
+  <h2>Type</h2>
+  <p class="display">Fredoka 600 for names and headings</p>
+  <p>Nunito 400 and 700 for everything else. Both are free on Google Fonts. Write the name in lower case in the logo,
+    and as “Posey Booth” in sentences.</p>
+
+  <h2>Voice</h2>
+  <p>Warm, short and a little playful. Say what happens next, and be plain when something goes wrong.</p>
+  <table>
+    <tr><th scope="col">Say</th><th scope="col">Not</th></tr>
+    <tr><td>Strike a pose!</td><td>Initiate image capture.</td></tr>
+    <tr><td>Ta-da!</td><td>Your file has been successfully generated.</td></tr>
+    <tr><td>Camera access is blocked. Allow the camera in your browser settings, then try again.</td><td>Oopsie! Something went a bit wonky.</td></tr>
+    <tr><td>Your photos stay on your device.</td><td>We value your privacy.</td></tr>
+  </table>
+
+  <h2>Booth designs</h2>
+  <p>Cute is the house style and follows this sheet. Film, Magazine and Neon are guest styles: they keep their own
+    colours and fonts, and carry the Posey Booth name and, in the app's header, the full-colour mark.</p>
+</main>
+</body>
+</html>

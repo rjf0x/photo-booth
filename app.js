@@ -1,7 +1,7 @@
 'use strict';
 
 // ---------- Settings you can change ----------
-const BOOTH_TITLE = 'my photo booth';
+const BOOTH_TITLE = 'posey booth';
 const FRAME_COLOR = '#ffd6e5';
 const INK = '#9d174d';
 
@@ -294,12 +294,12 @@ async function render() {
   outputUrl = URL.createObjectURL(blob);
   $('output').src = outputUrl;
   $('download').href = outputUrl;
-  $('download').download = `photobooth-${Date.now()}.png`;
+  $('download').download = `posey-booth-${Date.now()}.png`;
   $('print').disabled = false;
   $('share').hidden = !navigator.canShare?.({ files: [shareFile()] });
 }
 
-const shareFile = () => new File([outputBlob], 'photobooth.png', { type: 'image/png' });
+const shareFile = () => new File([outputBlob], 'posey-booth.png', { type: 'image/png' });
 
 // ---------- Buttons ----------
 function openBooth() {
